@@ -11,12 +11,14 @@ No API key, no account, standard library only.
 |---|---|
 | `aic.py` | Command-line explorer for the API: get any path, search with term filters, count records per field value, list a resource's fields, print one artwork's tombstone. `python aic.py --help` lists everything. |
 | `aic_representation.py` | Counts what the AIC itself labels, by department: works tagged *African American artists* or *African Diaspora*, works with no theme tag at all, and how much of each is on view. Prints Markdown tables. Always hits the API live, so the date it prints is the date of the numbers. |
+| `aic_seen_unseen.py` | Seen against unseen: what is on view and what isn't, by department, by the AIC's boosted and rarely-viewed flags, by which record fields are filled in, by acquisition period and by credit line. Prints Markdown tables, live like the script above. |
 
 ```bash
 python aic.py artwork 27992
 python aic.py search --filter gallery_title.keyword="Gallery 107" --filter is_on_view=true
 python aic.py count department_title --filter is_on_view=true
 python aic_representation.py > representation.md
+python aic_seen_unseen.py > seen-unseen.md
 ```
 
 ## Being a good API citizen
